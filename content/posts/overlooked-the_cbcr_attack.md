@@ -114,5 +114,5 @@ If you happen to be making a crypto workshop, CTF challenge, class, or anything 
 [^1]: [PyPI: padding-oracle](https://pypi.org/project/padding-oracle/)
 [^2]: [Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS...](https://link.springer.com/chapter/10.1007/3-540-46035-7_35)
 [^3]: [Practical Padding Oracle Attacks](https://www.usenix.org/legacy/events/woot10/tech/full_papers/Rizzo.pdf)
-[^4]: [issues.apache.org/jira/browse/SHIRO-721](https://issues.apache.org/jira/browse/SHIRO-721)
+[^4]: [[SHIRO-721] RememberMe Padding Oracle Vulnerability - ASF Jira](https://issues.apache.org/jira/browse/SHIRO-721)
 [^5]: [Obligatory XKCD](https://xkcd.com/327/)
