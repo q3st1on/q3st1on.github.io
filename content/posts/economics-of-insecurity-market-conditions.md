@@ -969,7 +969,7 @@ Organisations ought to be revisiting both the risks they have accepted and the a
 
 There is also the question of whether organisations should hold some of the information they are paying to protect.
 
-Reducing the expected reward from a compromise may afford some economic protection against targeted intrusions. Independently of its effect on attacker behaviour, data minimisation can also reduce the consequences of a breach. Both effects could reduce the economically optimal security expenditure.
+Publicly reducing the potential reward from a compromise may afford some economic protection against targeted intrusions. Independently of its effect on attacker behaviour, data minimisation can also reduce the consequences of a breach. Both effects may reduce the economically optimal security expenditure.
 
 Latitude Financial's 2023 breach involved some 6.1 million additional records, approximately 94% of which had been provided before 2013.[^latitude-cybercrime-update] The cost of retaining information must include the cost of securing it and the residual risk assumed throughout its retention.
 
