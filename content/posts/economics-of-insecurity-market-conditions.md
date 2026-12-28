@@ -12,7 +12,7 @@ Between responding to attacks at my job on an Australian security team, I have b
 
 Much of the discussion around AI and cybersecurity has concerned what the latest large language models (LLMs) are technically capable of. I think the more interesting question is what they have done to the economics of cybercrime. A model need not match the capabilities of a skilled attacker, or even be particularly good at hacking in its own right, to change which organisations it makes economic sense to attack. It just needs to make better use of the attacker's time.
 
-This article is an attempt to explain some of the change in Australia's threat landscape through that mechanism, and a collection of my thoughts on what this means for the security decisions organisations have made and will make going forward.
+This article is an attempt to explain some of the change in Australia's threat landscape through that model, and a collection of my thoughts on what this means for security going forward.
 
 ## The economics of getting hacked
 
