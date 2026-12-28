@@ -1009,9 +1009,9 @@ There are two ways of making an organisation a less attractive target: increasin
 
 The price of attacking an organisation is falling. The price of adequately defending one may not be.
 
-In my next post, I'll move away from LARPing as an economist and back to my area of expertise, looking at aspects of security architectures and operations which have benefited from the historical expense of conducting targeted attacks, and the changes to security engineering and operations I've seen work so far under these changing conditions.
+In my next post, I'll stop LARPing as an economist and return to my area of expertise, to explore how much of our security architecture and operations depended on our attackers having better things to do, and the hardening I've seen work now that they don't.
 
-The question now is how much of our security posture depended on our attackers having better things to do.
+---
 
 [^abc-december-cyberattacks]: B. Morris-Grant and wires, “Bunnings cyber attack scale will take ‘long time’ to figure out, expert warns,” ABC News, Dec. 28, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [abc.net.au](https://www.abc.net.au/news/2026-12-28/experts-left-unsurprised-by-bunnings-cyber-attack-update/107540342).
 [^pm-press-conf]: A. Albanese, A. Bradshaw, and M. McGuinness, “Press conference - Sydney,” Prime Minister of Australia, transcript, Dec. 22, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [pm.gov.au](https://www.pm.gov.au/media/press-conference-sydney-42).
