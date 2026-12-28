@@ -6,7 +6,17 @@ const states = new Map();
 function loadScript(src, integrity) {
   return new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = src;
+    const url = new URL(src, window.location.href);
+
+    if (
+    window.location.protocol === "https:" &&
+    url.protocol === "http:" &&
+    url.host === window.location.host
+    ) {
+    url.protocol = "https:";
+    }
+
+    script.src = url.href;
     script.integrity = integrity;
     script.crossOrigin = "anonymous";
     script.onload = resolve;
