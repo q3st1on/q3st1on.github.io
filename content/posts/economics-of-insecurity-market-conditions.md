@@ -1011,8 +1011,6 @@ The price of attacking an organisation is falling. The price of adequately defen
 
 In my next post, I'll stop LARPing as an economist and return to my area of expertise, to explore how much of our security architecture and operations depended on our attackers having better things to do, and the hardening I've seen work now that they don't.
 
----
-
 [^abc-december-cyberattacks]: B. Morris-Grant and wires, “Bunnings cyber attack scale will take ‘long time’ to figure out, expert warns,” ABC News, Dec. 28, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [abc.net.au](https://www.abc.net.au/news/2026-12-28/experts-left-unsurprised-by-bunnings-cyber-attack-update/107540342).
 [^pm-press-conf]: A. Albanese, A. Bradshaw, and M. McGuinness, “Press conference - Sydney,” Prime Minister of Australia, transcript, Dec. 22, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [pm.gov.au](https://www.pm.gov.au/media/press-conference-sydney-42).
 [^jobs-skills-au-migrants]: Jobs and Skills Australia, “Australian Labour Market for Migrants - October 2025,” Canberra, ACT, Australia, Oct. 31, 2025. Accessed: Dec. 28, 2026. [Online]. Available: [jobsandskills.gov.au](https://www.jobsandskills.gov.au/download/19864/australian-labour-market-migrants-october-2025/3543/australian-labour-market-migrants-october-2025/pdf).
