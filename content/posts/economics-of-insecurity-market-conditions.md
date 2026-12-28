@@ -35,9 +35,9 @@ $$
 E(R \mid S) > \frac{C}{p_s}
 $$
 
-An attacker, not yet knowing whether they will succeed or what their eventual proceeds might be, must work from estimates of these quantities. The uncertainty in those estimates may lead them to require a considerable margin of expected profit before an attack is considered worthwhile. Given finite resources and a multitude of prospective targets, an attacker is further incentivised to prioritise those offering the greatest expected profit relative to the resources they would need to commit.
+An attacker, not yet knowing whether they will succeed or what their eventual proceeds might be, must work from estimates of these quantities. The uncertainty in those estimates may lead them to require a considerable margin of expected profit before an attack is considered worthwhile. Given finite resources and a multitude of prospective targets, they are also incentivised to prioritise those offering the greatest expected profit relative to the resources they would need to commit.
 
-Historically, a significant component of the cost of a targeted attack has been skilled labour. This is analogous to costs in the legitimate IT and security industries: experienced practitioners are expensive in part because their time is scarce and in demand. In 2025, Jobs and Skills Australia[^jobs-skills-au-migrants] identified national shortages in several cybersecurity occupations. For a penetration test, the cost of running the tooling is generally far smaller than the labour cost of experienced testers.
+Historically, a significant component of the cost of a targeted attack has been skilled labour. This is analogous to costs in the IT and security industries: experienced practitioners are expensive in part because their time is scarce and in demand. This scarcity can be seen in a 2025 Jobs and Skills Australia publication[^jobs-skills-au-migrants] identifying national shortages in several cybersecurity occupations. It is also well know the cost of running the tooling is generally far smaller than the cost of experienced and skilled labour when running a penetration test.
 
 Let us separate the labour (time) component of the cost, $C_t$, from the other costs, $C_o$. If an attacker requires an expected $\tau$ hours of skilled labour per target, at a direct hourly labour cost of $w$, then:
 
@@ -45,9 +45,9 @@ $$
 C = C_t + C_o = w\tau + C_o
 $$
 
-Aside from its direct cost, the availability of skilled labour places a hard constraint on the amount of work that can be undertaken. Suppose several prospective targets are similarly difficult to compromise and require a comparable amount of skilled labour, but differ considerably in their expected reward. Even if attacking every one of them would be profitable in isolation, a group with enough labour to pursue only a handful will have to prioritise. Spending scarce time investigating a relatively unremunerative organisation may mean forgoing greater profits elsewhere. For an organisation that promises little in the way of a return, this opportunity cost, as much as the direct cost of attacking it, may have afforded a degree of historical protection.
+Aside from its direct cost, the availability of skilled labour places a hard constraint on the amount of work that can be undertaken. Suppose several prospective targets are similarly difficult to compromise and require a comparable amount of skilled labour, but differ considerably in their expected reward. Even if attacking every one of them would be profitable in isolation, a group with enough labour to pursue only a handful will have to prioritise as spending scarce time investigating a relatively unremunerative organisation means forgoing greater profits elsewhere. For an organisation that promises little in the way of a return, this opportunity cost, as much as the direct cost of attacking it, may have afforded a degree of protection.
 
-Reducing the human time required per attempt can both reduce the direct labour cost of an attack and free capacity to pursue organisations that did not previously justify the commitment of resources. Increasing the probability of successful compromise would also alter the incentives facing attackers, as would changes in the size and composition of the cybercrime workforce. But an improvement in labour productivity alone may be sufficient to materially alter the distribution of targets pursued by financially motivated attackers.
+Reducing the human time required per attempt can both reduce the direct labour cost of an attack and free capacity to pursue organisations that did not previously justify the commitment of resources. Increasing the probability of successful compromise would also alter the incentives facing attackers, as would changes in the size and composition of the cybercrime workforce, but a sufficiently improvement in labour productivity alone could materially alter the distribution of targets pursued by financially motivated attackers.
 
 For a simple illustration, suppose the original labour cost of an attempt is \$400, other costs amount to \$100, and the probability of a successful compromise is 50%. The graph below shows changes in the break-even return required from a target as the amount of human labour needed falls. All other costs and the probability of success are held constant.
 
@@ -188,49 +188,51 @@ For a simple illustration, suppose the original labour cost of an attempt is \$4
 
 ## Surplus offensive capacity
 
-Having access to a capable model and having engineered an effective agent around one are very different propositions. In the ARTEMIS study,[^artemis-study] several existing agent scaffolds underperformed most of the professional penetration testers, whilst the researchers' purpose-built scaffold outperformed nine of the ten.
+Having access to a capable model and having engineered an effective agent around one are very different propositions. In the ARTEMIS study,[^artemis-study] professional penetration testers outperformed several major general purpose agent scaffolds, whilst the researchers' purpose-built scaffold outperformed all but one.
 
-The Australian Signals Directorate's (ASD) observations of recent Australian intrusions[^asd-dec] suggest that human operators remain involved at key points, but that work previously requiring several skilled operators can be performed concurrently by automated systems. Google's threat intelligence team[^gtig-ai-attacks] has likewise observed criminals employing reusable agentic frameworks.
+The Australian Signals Directorate (ASD) observed many of the recent Australian intrusions[^asd-dec] and found that human operators remain involved at key points, while some work previously requiring several skilled operators was being performed concurrently by automated systems. Google's threat intelligence team[^gtig-ai-attacks] has likewise observed criminals employing reusable agentic frameworks.
 
-The skilled labour involved in developing these frameworks is effectively a capital investment. A framework costing $F$ to develop incurs an average development cost of $F/n$ across $n$ attempted intrusions. Increased throughput allows that expenditure to be amortised across a greater number of attacks. Once development costs have been incurred, however, the decision to pursue an additional target depends on its prospective costs and returns.
+The skilled labour involved in developing these frameworks is effectively a capital investment. A framework costing $F$ to develop incurs an average development cost of $F/n$ across $n$ attempted intrusions. Increased throughput allows that expenditure to be amortised across a greater number of attacks and once development costs have been incurred, the decision to pursue an additional target depends only its remaining prospective costs and its prospective returns.
 
-The recurring costs of inference at a given level of model capability are also falling.[^stanford-ai-index]
+The costs of inference at a given level of model capability are also falling,[^stanford-ai-index] suggesting the already small operational costs of using LLM based tools will fall too.
 
-An attack requiring fifteen minutes of human involvement rather than four hours represents, all else being equal, a sixteenfold improvement in labour productivity. That improvement does not require the LLM to be any better at hacking than the human directing it.
+An attack requiring fifteen minutes of human involvement rather than four hours represents, all else being equal, a sixteenfold improvement in skilled labour productivity that does not require the LLM to possess equal or greater capabilities than the human directing it.
 
 ### More attackers, or more attacks?
 
-I see three potential mechanisms behind recent changes: an increase in the probability of success, $p_s$, an improvement in the productivity of existing attackers, and an increase in the number of attackers. All three could increase the number of successful compromises, but an improvement in labour productivity should be observable in the human time required to accomplish comparable tasks.
+I see three potential mechanisms behind recent changes: an increase in the probability of success $p_s$, an improvement in the productivity of existing attackers, and an increase in the number of attackers. All three could increase the number of successful compromises, but an improvement in labour productivity should produce an observable reduction in the human time required to accomplish comparable tasks.
 
-Hack The Box's analysis of its NeuroGrid CTF[^htb-neurogrid-ctf] found that AI-assisted teams completed challenges about 1.4 times as fast across all solving teams and 4.1 times as fast amongst the top 5%. Whilst the study was not randomised and measured elapsed rather than hands-on time, the observed differences are consistent with considerable productivity gains.
+Hack The Box's analysis of its NeuroGrid CTF[^htb-neurogrid-ctf] found that AI-assisted teams completed challenges about 1.4 times as fast across all solving teams and 4.1 times as fast amongst the top 5%. Whilst the study was not randomised and measured elapsed rather than hands-on time, the observed differences are consistent with considerable productivity gains for skilled operators being more significant than increases to the capabilities of an unskilled operator.
 
-Evidence from RAND Europe's randomised human uplift study[^rand-human-uplift] is more mixed. The researchers found little conclusive improvement in either speed or full attack-chain completion. There were some indications of benefits for novices undertaking simpler tasks, though these did not reach statistical significance.
+Evidence from RAND Europe's randomised human uplift study[^rand-human-uplift] is more mixed. The researchers found little conclusive improvement in either speed or full attack-chain completion. There were some indications of benefits for novices undertaking simpler tasks, though those findings did not reach statistical significance.
 
-The ASD observations are particularly valuable because they describe both an acceleration in the progression of actual intrusions and the continued involvement of human operators. This is consistent with an improvement in the productivity of skilled attackers rather than their wholesale replacement. Whilst the available evidence suggests all three mechanisms may be at play, their relative contributions remain unclear.
+The ASD observations are particularly valuable because they describe both an acceleration in the progression of actual intrusions and the continued involvement of human operators. This is consistent with an improvement skilled labour productivity rather than wholesale automation.
+
+Whilst there is such varying evidence  available supporting and discounting all three mechanisms, their relative contributions remain unclear.
 
 ### What is becoming cheaper?
 
 The distinction between traditional automated exploitation and LLM-assisted attacks is largely one of adaptability.
 
-Commodity exploitation benefits from predictable environments. Investigating applications behind intermediary services, accounting for deployment-specific differences, and understanding an unfamiliar internal network have historically required substantially more human involvement.
+Commodity exploitation benefits from predictable environments. Investigating applications behind intermediary services, accounting for deployment-specific differences, and understanding an unfamiliar internal network have historically required substantial adaptability and thus more human involvement.
 
-LLMs make portions of this adaptive work amenable to automation, both before and after initial compromise. Consequently, the protection afforded by being an inconvenient rather than an impossible target may be diminishing.
+LLMs make portions of this adaptive work amenable to automation, both before and after initial compromise. Consequently, the protection afforded by being an inconvenient but not impossible target may be diminishing.
 
 ### Access at wholesale prices
 
-The market for initial access provides some indication of how the economics of compromise are changing. Chainalysis[^chainalysis-payments] reports a 69% decline in the average price of access between Q1 2023 and Q1 2026, accompanied by substantial growth in the volume offered during much of 2025. Both are consistent with declining production costs.
+The market for initial access provides some insight into changes in the economics of compromise. Chainalysis[^chainalysis-payments] reports a 69% decline in the average price of access between Q1 2023 and Q1 2026, accompanied by substantial growth in the volume offered during much of 2025. Both are consistent with declining production costs.
 
-Historically, however, monetisation has presented its own economic challenges. Herley and Florêncio[^ms-crime-market] observed that underground markets were often dominated by goods that were difficult to monetise, whilst Van Wegberg et al.[^commodity-cybercrime] found that cash-out services generated the greatest revenues amongst the business-to-business categories examined.
+Monetisation of access has historically presented its own economic challenges. Herley and Florêncio[^ms-crime-market] observed that underground markets were often dominated by goods that were difficult to monetise, whilst Van Wegberg et al.[^commodity-cybercrime] found that cash-out services generated the greatest revenues amongst the business-to-business categories in digital crime markets examined.
 
-Given the relative complexity of the work undertaken by initial access brokers and their customers, it seems plausible that the productivity gains afforded by LLMs were realised at different rates across the two industries. An oversupply of access may have been a temporary consequence of this disparity.
+Given the relative economic and technical complexities of the work undertaken by initial access brokers and their customers, it seems plausible that the productivity gains afforded by LLMs were realised at different rates across the two industries. An oversupply of access may have been a temporary consequence of such a disparity.
 
-Interestingly, the volume of privately offered access grew considerably during the first half of 2025 before declining towards the end of the year.[^chainalysis-payments] ZeroFox similarly observed declines in advertised access into 2026, cautioning that these were unlikely to reflect reduced ransomware activity.[^zerofox-iab-market] Whilst changes in selling practices and law enforcement disruptions complicate interpretation of these figures, they raise the possibility, amongst other explanations, that we are seeing a market adjustment as the capacity to make use of access catches up with the capacity to obtain it.
+Interestingly, the volume of privately offered access grew considerably during the first half of 2025 before declining towards the end of the year.[^chainalysis-payments] ZeroFox similarly observed declines in advertised access into 2026, cautioning that these were unlikely to reflect reduced criminal activity.[^zerofox-iab-market] Whilst changes in selling practices and law enforcement disruptions complicate interpretation of these figures, they raise the possibility, amongst other explanations, that we are seeing a market adjustment as the capacity to make use of access catches up with the capacity to obtain it.
 
 ## Newly viable targets
 
-A nationally significant Australian company is often fairly small in global terms. More importantly, a great many Australian businesses have historically offered fairly unremarkable returns for the time required to target them individually. In an analysis of cyberattacks against US organisations, Chang et al.[^anatomy-cyberattacks] found that larger establishments were more likely to experience cyberattacks, consistent with the allocation of attacker resources according to prospective returns.
+A nationally significant Australian company, the resources sector notwithstanding, is often fairly small in global terms. More importantly, a great many Australian businesses have historically offered fairly unremarkable returns for the time required to target them individually. In an analysis of cyberattacks against US organisations, Chang et al.[^anatomy-cyberattacks] found that larger establishments were more likely to experience cyberattacks, consistent with the allocation of attacker resources according to prospective returns favouring organisations of sizes and revenues difficult to achieve in our domestic market.
 
-Smaller businesses have, of course, never been immune. Research from the Australian Institute of Criminology[^aic-ransomware-victimisation] and Coveware[^coveware-q4-2021] documents considerable ransomware victimisation amongst smaller businesses and their owners in 2021. The proliferation of ransomware-as-a-service (RaaS) offers a useful historical analogue for how reductions in the resources required to conduct attacks might affect the distribution of their victims. Between Sophos's 2021 and 2023 surveys, ransomware prevalence amongst organisations with 100–250 employees increased from 23% to 62%, compared with an increase from 37% to 66% across the surveyed population.[^sophos-smb][^sophos-2023]
+Smaller businesses have, of course, never been immune. Research from the Australian Institute of Criminology[^aic-ransomware-victimisation] and Coveware[^coveware-q4-2021] documents considerable ransomware victimisation amongst smaller businesses and their owners. The proliferation of ransomware-as-a-service (RaaS) offers a useful historical example of how reductions in the resources required to conduct attacks can affect the distribution of their victims. Between Sophos's 2021 and 2023 surveys, ransomware prevalence amongst organisations with 100–250 employees increased from 23% to 62%, compared with an increase from 37% to 66% across the surveyed population.[^sophos-smb][^sophos-2023]
 
 ```vega-lite
 {
@@ -352,9 +354,9 @@ Smaller businesses have, of course, never been immune. Research from the Austral
 
 *Figure 2. Reported ransomware prevalence in Sophos's 2021 and 2023 surveys. These are survey respondents, not estimates for all organisations.*
 
-Whilst these surveys do not establish causation, the narrowing gap in reported victimisation is consistent with a reduction in the resources required to conduct attacks.
+Whilst these surveys do not establish causation, the narrowing gap in reported victimisation is what we would expect with a reduction in the resources required to conduct these attacks.
 
-Even with the proliferation of RaaS, some work remained comparatively labour-intensive: adapting an attack to a particular organisation, navigating its environment and realising a return from the compromise. Reducing the labour involved may make a broader range of targeted intrusions economically viable against organisations that were previously only attractive to certain criminal business models.
+Even with the proliferation of RaaS, some work remained comparatively labour-intensive: adapting an attack to a particular organisation, navigating its environment and realising a return from the compromise. Reducing the labour involved in these tasks may make a broader range of targeted intrusions economically viable against organisations that were previously only attractive to specific criminal business models.
 
 Roughly a third of Australian small businesses surveyed by auDA[^auda-small-business-cyber-risk] considered themselves too small to be a target. Size is a reasonable consideration in a threat model, but what constitutes a sufficiently lucrative target depends on the attacker's costs.
 
@@ -364,21 +366,21 @@ ASD has indicated that most of the recent publicly reported incidents appear to 
 
 At some point, the novelty of stealing my email address each week will likely wear off.
 
-The expected return from a compromise is not independent of the activities of other cybercriminals. An increasing supply of stolen information may diminish the value of acquiring more of it.
+The expected return from a compromise is not independent of the activities of other cybercriminals, and an increasing supply of stolen information may diminish the value of acquiring more of it.
 
-The purported Australia Post dataset[^abc-australia-post-data-sale] was offered for US\$15,000 for over five million records. Similarly, Chainalysis' initial figures for 2025[^chainalysis-payments] recorded a roughly 50% increase in claimed ransomware victims despite an 8% decrease in tracked payments. Greater capacity to compromise organisations does not necessarily translate into greater returns.
+The purported recently stolen Australia Post dataset[^abc-australia-post-data-sale] was offered for only US\$15,000 for over five million records. likewise, Chainalysis' figures for 2025[^chainalysis-payments] recorded a year-on-year change of roughly 50% increase in claimed ransomware victims despite an 8% decrease in tracked payments. Greater capacity to compromise organisations does not necessarily translate into greater returns.
 
-Demand may change too, particularly as LLMs lower the cost of analysing and correlating stolen information. Should supply outpace demand, some organisations may regain a degree of economic protection, whilst those holding particularly valuable information or directly monetisable assets become comparatively more attractive.
+Should supply outpace demand, some organisations may regain a degree of protection, whilst those holding particularly valuable information or directly monetisable assets become comparatively more attractive.
 
-My suspicion, however, is that any decline in expected returns will be insufficient to offset the decline in attack costs.
+My suspicion, however, is that any decline in expected returns will be insufficient to offset the decline in attack costs. Demand may change too, particularly if LLMs lower the cost of analysing and correlating stolen information.
 
 ## Repricing risk
 
 The question for defenders is how changes in attackers' economics translate into changes in our own.
 
-The Gordon-Loeb model,[^gordon-loeb-model] published in 2002, describes the economics of investing in the security of a given information set. The idea is fairly straightforward. Security expenditure has a cost, but it also reduces the expected losses from a breach. At some point, additional expenditure ceases to justify the reduction in risk it affords.
+The Gordon-Loeb model,[^gordon-loeb-model] published in 2002, describes the economics of investing in the security of a given information set. The idea is fairly straightforward: security expenditure has a cost, but it also reduces the expected losses from a breach. At some point, additional expenditure ceases to justify the reduction in risk it affords.
 
-Gordon and Loeb treat the threat probability, $t$, as given, whilst explicitly acknowledging that changes in its value would affect the optimal investment decision (see footnote 11). Attacker profit provides us with a mechanism by which that probability changes.
+Gordon and Loeb treat the threat probability, $t$, as given, whilst explicitly acknowledging that changes in its value would affect the optimal investment decision (see footnote 11). Attacker profit provides a way of understanding how that probability changes.
 
 {{< details summary="The economics of security investment: the Gordon-Loeb model" >}}
 
@@ -404,7 +406,7 @@ $$
 
 At this point, the marginal benefit of security expenditure is equal to its marginal cost: an additional dollar of spending avoids an additional dollar of expected loss. The optimum can instead be at zero if the marginal benefit of investment is initially too small.
 
-Gordon and Loeb treat $t$ as given for a particular investment decision. The proposed economic model of attacker behaviour provides a mechanism for changes in that parameter between investment decisions, rather than an equilibrium model in which attackers respond strategically to each additional dollar spent.
+Gordon and Loeb treat $t$ as given for a particular investment decision. The proposed economic model of attacker behaviour explains changes in that parameter between investment decisions, rather than establishing a broader equilibrium model in which attackers respond strategically to each additional dollar spent.
 
 {{< /details >}}
 
@@ -596,13 +598,13 @@ Consider the annual probability of experiencing an attack of a particular kind. 
 }
 ```
 
-*Figure 3. Modelled change in the annual probability of at least one attack of a given class, as the expected number of attempts of that class increases. The diagonal represents no change in frequency; the estimates are illustrative.*
+*Figure 3. illustrative model of change in the annual probability of at least one attack of a given class, as the expected number of attempts of that class increases. The diagonal represents no change in frequency*
 
 The probability of experiencing particular kinds of adaptive, targeted intrusion can consequently increase even where the capabilities of individual attackers have not improved.
 
 {{< details summary="Modelling the probability of a targeted attack" >}}
 
-Consider an organisation over a fixed period. Let $\mu$ be the expected number of opportunities attackers have to consider pursuing it, whether as a prospective target or following an opportunistic compromise. The probability that a given opportunity justifies committing resources is:
+Consider an organisation over a fixed period. Let $\mu$ be the expected number of opportunities attackers have to consider pursuing it, whether as a prospective target or following an opportunistic compromise. The probability that a given opportunity justifies the attacker committing resources is:
 
 $$
 q=P\left(p_s E(R\mid S)-C>h\right)
@@ -636,9 +638,9 @@ $$
 
 Figure 3 illustrates the effect of increasing attempt frequency rather than estimating the extent to which it has changed in practice.
 
-In practice, attempts are not necessarily independent, particularly where they share a common vulnerability or form part of a broader campaign.
+In reality, attempts are not necessarily independent, particularly where they share a common vulnerability or form part of a broader campaign.
 
-The conditional breach probability in Gordon-Loeb concerns the probability of compromise given at least one targeted attempt during the period, rather than the probability of success of an individual attempt, $p_s$. Whilst an increase in attempt frequency could also affect this quantity, it is held constant in the following examples.
+The conditional breach probability in Gordon-Loeb concerns the probability of compromise given at least one targeted attempt during the period, rather than the probability of success of an individual attempt, $p_s$. Whilst an increase in attempt frequency could also affect this value, it is held constant in the following examples.
 
 {{< /details >}}
 
@@ -666,11 +668,11 @@ In practice, these events may be dependent, particularly where commodity exploit
 
 ### Revising the budget
 
-Returning to Gordon-Loeb, an increase in the probability of a threat makes a given reduction in vulnerability more valuable to the organisation. Holding everything else constant, this can justify greater expenditure on security.
+Returning to Gordon-Loeb, an increase in the probability of a threat makes a given reduction in vulnerability more valuable to the organisation. Holding everything else constant, this justifies greater expenditure on security.
 
 Consider an information set with a potential loss of \$1 million and a 20% probability of compromise given at least one targeted attempt. Increasing the annual probability of such an attempt from 20% to 50% increases the expected loss before additional security expenditure from \$40,000 to \$100,000.
 
-The graph below shows the combined cost of security expenditure and the remaining expected losses. Under the illustrative model established in *Deriving the optimal level of security expenditure*, minimising that cost now requires spending approximately \$32,200 rather than \$13,900.
+The graph below shows the combined cost of security expenditure and the remaining expected losses. Under the example conditions, minimising that cost now requires spending approximately \$32,200 rather than \$13,900.
 
 ```vega-lite
 {
