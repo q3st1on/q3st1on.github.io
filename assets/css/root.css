@@ -173,6 +173,14 @@
   --important-color: #ac80ff;
   --warning-color: #faba09;
   --caution-color: #f92472;
+  
+  --vl-series-1: var(--color-gold);
+  --vl-series-2: var(--color-coral);
+  --vl-series-3: var(--important-color);
+  --vl-series-4: var(--color-teal);
+  --vl-series-5: var(--tip-color);
+  --vl-series-6: var(--mermaid-contrast-color);
+  --vl-grid: rgba(127, 127, 127, 0.2);
 
 }
 @supports (font-variation-settings: normal) {

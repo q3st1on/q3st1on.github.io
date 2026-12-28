@@ -1,0 +1,176 @@
+/* Hugo Vega-Lite charts. Set these optional custom properties on your
+   theme's light/dark root selectors to customise the palette:
+   --vl-foreground, --vl-background, --vl-font, --vl-grid, --vl-axis,
+   --vl-series-1 through --vl-series-6.
+   If omitted, JS inherits the figure's font, foreground and page background. */
+
+.vl-chart {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 1.75rem 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  --vl-background: transparent;
+}
+
+.vl-chart-view {
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Keep Vega's own dimensions so fixed-size and faceted charts can scroll.
+   Ordinary unit/layer charts default to a responsive container width. */
+.vl-chart-view svg {
+  display: block;
+  max-width: none;
+}
+
+.vl-chart-view svg :is(
+    .role-axis-label,
+    .role-axis-title,
+    .role-legend-label,
+    .role-legend-title,
+    .role-title-text,
+    .role-title-subtitle
+) text {
+    fill: currentColor;
+    transition: var(--bgc-transition);
+}
+
+.vl-chart-status {
+  margin: 0.5rem 0;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.vl-chart-caption {
+  margin: 0.5rem 0 0;
+  font-size: 0.85em;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.vl-chart-tools {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.vl-chart-tools[hidden],
+.vl-chart-status[hidden] {
+  display: none !important;
+}
+
+.vl-chart-tools button {
+  appearance: none;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  border-radius: 0.25rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 0.72em;
+  line-height: 1.25;
+  padding: 0.26rem 0.5rem;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.vl-chart-tools button:hover,
+.vl-chart-tools button:focus-visible {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.vl-chart-tools button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.vl-chart-tools button:disabled {
+  opacity: 0.45;
+  cursor: progress;
+}
+
+/* Vega Tooltip (default stylesheet injection disabled). Uses the site's
+   body theme; no external stylesheet or remote assets. */
+#vg-tooltip-element {
+  position: fixed;
+  z-index: 1000;
+  visibility: hidden;
+  pointer-events: none;
+  box-sizing: border-box;
+  max-width: min(25rem, 90vw);
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(127, 127, 127, 0.4);
+  border-radius: 0.3rem;
+  color: #232323;
+  background: #fcfaf6;
+  font: 0.82rem/1.5 system-ui, sans-serif;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+  overflow-wrap: anywhere;
+}
+
+#vg-tooltip-element.visible {
+  visibility: visible;
+}
+
+#vg-tooltip-element table {
+  border-collapse: collapse;
+  margin: 0;
+  width: auto;
+}
+
+#vg-tooltip-element td {
+  border: 0;
+  padding: 0 0.2rem;
+  color: inherit;
+  background: transparent;
+}
+
+#vg-tooltip-element td.key {
+  text-align: right;
+  opacity: 0.75;
+}
+
+#vg-tooltip-element td.value {
+  font-weight: 500;
+}
+
+/* The chart itself follows computed theme colours. Tooltip is an independent
+   body-level element; these selectors cover common manual theme toggles. */
+@media (prefers-color-scheme: dark) {
+  #vg-tooltip-element {
+    color: #e5e5e5;
+    background: #252525;
+  }
+}
+
+:is(html, body):is(.dark, .dark-mode, [data-theme="dark"], [data-bs-theme="dark"], [data-color-mode="dark"]) #vg-tooltip-element {
+  color: #e5e5e5;
+  background: #252525;
+}
+
+:is(html, body):is(.light, .light-mode, [data-theme="light"], [data-bs-theme="light"], [data-color-mode="light"]) #vg-tooltip-element {
+  color: #232323;
+  background: #fcfaf6;
+}
+
+@media print {
+  .vl-chart-tools,
+  #vg-tooltip-element { display: none !important; }
+  .vl-chart { break-inside: avoid; }
+  .vl-chart-view { overflow: visible; }
+}

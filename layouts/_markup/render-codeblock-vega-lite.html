@@ -1,0 +1,30 @@
+{{- /* Put this hook in layouts/_markup/ (layouts/_default/_markup/ for older Hugo).
+      Vendor files: assets/js/vendor/{vega,vega-lite,vega-embed}.min.js.
+      No head/footer changes or Goldmark unsafe HTML setting required. */ -}}
+{{- $css := resources.Get "css/charts.css" | fingerprint "sha384" -}}
+{{- $js := resources.Get "js/charts.js" | fingerprint "sha384" -}}
+{{- $vega := resources.Get "js/vendor/vega.min.js" | fingerprint "sha384" -}}
+{{- $lite := resources.Get "js/vendor/vega-lite.min.js" | fingerprint "sha384" -}}
+{{- $embed := resources.Get "js/vendor/vega-embed.min.js" | fingerprint "sha384" -}}
+
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+<figure class="vl-chart"
+    data-vega-lite
+    data-spec="{{ .Inner }}"
+    data-chart-name="chart-{{ add .Ordinal 1 }}"
+    data-vega-src="{{ $vega.RelPermalink }}" data-vega-integrity="{{ $vega.Data.Integrity }}"
+    data-lite-src="{{ $lite.RelPermalink }}" data-lite-integrity="{{ $lite.Data.Integrity }}"
+    data-embed-src="{{ $embed.RelPermalink }}" data-embed-integrity="{{ $embed.Data.Integrity }}">
+  <div class="vl-chart-view"></div>
+  <p class="vl-chart-status" role="status">Enable JavaScript to view this graph.</p>
+  <div class="vl-chart-tools" hidden>
+    <button type="button" data-export="svg" aria-label="Download chart as SVG">SVG</button>
+    <button type="button" data-export="png" aria-label="Download chart as PNG">PNG</button>
+  </div>
+  {{- with .Attributes.caption }}
+  <figcaption class="vl-chart-caption">{{ . }}</figcaption>
+  {{- end }}
+</figure>
+{{- /* Identical external modules execute only once per document, even with multiple charts.
+       Stylesheet requests for identical URLs are reused by the browser. */ -}}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
