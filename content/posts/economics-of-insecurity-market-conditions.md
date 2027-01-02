@@ -1,18 +1,20 @@
 +++
 date = '2026-12-28T23:15:31+08:00'
+modified = '2027-01-02T17:47:25+08:00'
 draft = false
 tags = ['draft','ai','economics','australia']
 title = 'An unfortunate change in market conditions'
+description = "AI is collapsing the cost of compromise, and Australian businesses are suffering from it."
 series = ['economics-of-insecurity']
 +++
 
-Australia has had a rather interesting December. Organisations across states, sectors and scales have announced breaches, with headline acts from Woolworths, Australia Post, David Jones and Monash IVF pushing the country's poor cybersecurity up the agenda to National Cabinet.[^abc-december-cyberattacks] There has been some catastrophising, particularly around a wave of DDoS attacks on banking services that many mistook for compromises, but it seems uncontroversial to make a broad generalisation: Australia has been thoroughly pwned.[^pm-press-conf]
+Australia has had a rather interesting December. Organisations across states, sectors and scales have announced breaches, with headline acts from Woolworths, Australia Post, David Jones and Monash IVF pushing the country's poor cybersecurity up the agenda to National Cabinet.[^abc-december-cyberattacks] There has been some catastrophising, particularly around a wave of distributed denial-of-service (DDoS) attacks on banking services that many mistook for compromises, but it seems uncontroversial to make a broad generalisation: Australia has been thoroughly pwned.[^pm-press-conf]
 
 Between responding to attacks at my job on an Australian security team, I have been thinking about what has actually changed. There appears to have been a fundamental shift in the threat landscape, yet we're rarely surprised by the details of any individual attack.
 
-Much of the discussion around AI and cybersecurity has concerned what the latest large language models (LLMs) are technically capable of. I think the more interesting question is what they have done to the economics of cybercrime. A model need not match the capabilities of a skilled attacker, or even be particularly good at hacking in its own right, to change which organisations it makes economic sense to attack. It just needs to make better use of the attacker's time.
+Much of the discussion around artificial intelligence (AI) and cybersecurity has concerned what the latest large language models (LLMs) are technically capable of. I think the more interesting question is what they have done to the economics of cybercrime. A model need not match the capabilities of a skilled attacker, or even be particularly good at hacking in its own right, to change which organisations it makes economic sense to attack. It just needs to make better use of the attacker's time.
 
-This article is an attempt to explain some of the change in Australia's threat landscape through that model, and a collection of my thoughts on what this means for security going forward.
+This article is an attempt to explain some of the change in Australia's threat landscape through that mechanism, and a collection of my thoughts on what this means for security going forward.
 
 ## The economics of getting hacked
 
@@ -37,7 +39,7 @@ $$
 
 An attacker, not yet knowing whether they will succeed or what their eventual proceeds might be, must work from estimates of these quantities. The uncertainty in those estimates may lead them to require a considerable margin of expected profit before an attack is considered worthwhile. Given finite resources and a multitude of prospective targets, they are also incentivised to prioritise those offering the greatest expected profit relative to the resources they would need to commit.
 
-Historically, a significant component of the cost of a targeted attack has been skilled labour. This is analogous to costs in the IT and security industries: experienced practitioners are expensive in part because their time is scarce and in demand. This scarcity can be seen in a 2025 Jobs and Skills Australia publication[^jobs-skills-au-migrants] identifying national shortages in several cybersecurity occupations. It is also well know the cost of running the tooling is generally far smaller than the cost of experienced and skilled labour when running a penetration test.
+Historically, a significant component of the cost of a targeted attack has been skilled labour. This is analogous to costs in the information technology (IT) and cybersecurity industries: experienced practitioners are expensive in part because their time is scarce and in demand. This scarcity is reflected in a 2025 Jobs and Skills Australia publication[^jobs-skills-au-migrants] identifying national shortages in several cybersecurity occupations. In penetration testing, the cost of running the tooling is generally far smaller than the cost of skilled labour.
 
 Let us separate the labour (time) component of the cost, $C_t$, from the other costs, $C_o$. If an attacker requires an expected $\tau$ hours of skilled labour per target, at a direct hourly labour cost of $w$, then:
 
@@ -45,9 +47,9 @@ $$
 C = C_t + C_o = w\tau + C_o
 $$
 
-Aside from its direct cost, the availability of skilled labour places a hard constraint on the amount of work that can be undertaken. Suppose several prospective targets are similarly difficult to compromise and require a comparable amount of skilled labour, but differ considerably in their expected reward. Even if attacking every one of them would be profitable in isolation, a group with enough labour to pursue only a handful will have to prioritise as spending scarce time investigating a relatively unremunerative organisation means forgoing greater profits elsewhere. For an organisation that promises little in the way of a return, this opportunity cost, as much as the direct cost of attacking it, may have afforded a degree of protection.
+Aside from its direct cost, the availability of skilled labour places a hard constraint on the amount of work that can be undertaken. Suppose several prospective targets are similarly difficult to compromise and require a comparable amount of skilled labour, but differ considerably in their expected reward. Even if attacking every one of them would be profitable in isolation, a group with enough labour to pursue only a handful will have to prioritise. Spending scarce time investigating a relatively unremunerative organisation means forgoing greater profits elsewhere. For an organisation that promises little in the way of a return, this opportunity cost, as much as the direct cost of attacking it, may have afforded a degree of protection.
 
-Reducing the human time required per attempt can both reduce the direct labour cost of an attack and free capacity to pursue organisations that did not previously justify the commitment of resources. Increasing the probability of successful compromise would also alter the incentives facing attackers, as would changes in the size and composition of the cybercrime workforce, but a sufficiently improvement in labour productivity alone could materially alter the distribution of targets pursued by financially motivated attackers.
+Reducing the human time required per attempt can both reduce the direct labour cost of an attack and free capacity to pursue organisations that did not previously justify the commitment of resources. Increasing the probability of successful compromise would also alter the incentives facing attackers, as would changes in the size and composition of the cybercrime workforce, but a sufficient improvement in labour productivity alone could materially alter the distribution of targets pursued by financially motivated attackers.
 
 For a simple illustration, suppose the original labour cost of an attempt is \$400, other costs amount to \$100, and the probability of a successful compromise is 50%. The graph below shows changes in the break-even return required from a target as the amount of human labour needed falls. All other costs and the probability of success are held constant.
 
@@ -184,31 +186,31 @@ For a simple illustration, suppose the original labour cost of an attempt is \$4
 }
 ```
 
-*Figure 1. An illustrative change in the minimum economically viable return. The figures are hypothetical, and do not account for a required profit margin or additional opportunity cost.*
+*Figure 1. An illustrative change in the minimum economically viable return. The figures are hypothetical and do not account for a required profit margin or additional opportunity cost.*
 
 ## Surplus offensive capacity
 
-Having access to a capable model and having engineered an effective agent around one are very different propositions. In the ARTEMIS study,[^artemis-study] professional penetration testers outperformed several major general purpose agent scaffolds, whilst the researchers' purpose-built scaffold outperformed all but one.
+Having access to a capable model and having engineered an effective agent around one are very different propositions. In the ARTEMIS study,[^artemis-study] professional penetration testers outperformed several major general-purpose agent scaffolds (the software through which models use tools and interact with their environment), whilst the researchers' purpose-built scaffold outperformed all but one of the testers.
 
-The Australian Signals Directorate (ASD) observed many of the recent Australian intrusions[^asd-dec] and found that human operators remain involved at key points, while some work previously requiring several skilled operators was being performed concurrently by automated systems. Google's threat intelligence team[^gtig-ai-attacks] has likewise observed criminals employing reusable agentic frameworks.
+The Australian Signals Directorate (ASD), in its account of recent Australian intrusions,[^asd-dec] found that human operators remained involved at key points, whilst some work previously requiring several skilled operators was being performed concurrently by automated systems. Google's threat intelligence team[^gtig-ai-attacks] has likewise observed criminals employing reusable agentic frameworks.
 
-The skilled labour involved in developing these frameworks is effectively a capital investment. A framework costing $F$ to develop incurs an average development cost of $F/n$ across $n$ attempted intrusions. Increased throughput allows that expenditure to be amortised across a greater number of attacks and once development costs have been incurred, the decision to pursue an additional target depends only its remaining prospective costs and its prospective returns.
+The skilled labour involved in developing these frameworks is effectively a capital investment. A framework costing $F$ to develop incurs an average development cost of $F/n$ across $n$ attempted intrusions. Increased throughput allows that expenditure to be amortised across a greater number of attacks. Once development costs have been incurred, the decision to pursue an additional target depends only on its prospective costs and returns.
 
-The costs of inference at a given level of model capability are also falling,[^stanford-ai-index] suggesting the already small operational costs of using LLM based tools will fall too.
+The costs of inference at a given level of model capability are also falling,[^stanford-ai-index] suggesting the already small operational costs of using LLM-based tools will fall too.
 
-An attack requiring fifteen minutes of human involvement rather than four hours represents, all else being equal, a sixteenfold improvement in skilled labour productivity that does not require the LLM to possess equal or greater capabilities than the human directing it.
+An attack requiring fifteen minutes of human involvement rather than four hours represents, all else being equal, a sixteenfold improvement in skilled labour productivity. That improvement does not require the LLM to be as capable as the human directing it.
 
 ### More attackers, or more attacks?
 
-I see three potential mechanisms behind recent changes: an increase in the probability of success $p_s$, an improvement in the productivity of existing attackers, and an increase in the number of attackers. All three could increase the number of successful compromises, but an improvement in labour productivity should produce an observable reduction in the human time required to accomplish comparable tasks.
+I see three potential mechanisms behind recent changes: an increase in the probability of success, $p_s$, an improvement in the productivity of existing attackers, and an increase in the number of attackers. All three could increase the number of successful compromises, but an improvement in labour productivity should produce an observable reduction in the human time required to accomplish comparable tasks.
 
-Hack The Box's analysis of its NeuroGrid CTF[^htb-neurogrid-ctf] found that AI-assisted teams completed challenges about 1.4 times as fast across all solving teams and 4.1 times as fast amongst the top 5%. Whilst the study was not randomised and measured elapsed rather than hands-on time, the observed differences are consistent with considerable productivity gains for skilled operators being more significant than increases to the capabilities of an unskilled operator.
+Hack The Box's analysis of its NeuroGrid capture-the-flag (CTF) competition[^htb-neurogrid-ctf] found that AI-assisted teams completed challenges about 1.4 times as fast across all solving teams and 4.1 times as fast amongst the top 5%. Whilst the study was not randomised and measured elapsed rather than hands-on time, the observed differences are consistent with considerable productivity gains, particularly amongst the best-performing teams.
 
 Evidence from RAND Europe's randomised human uplift study[^rand-human-uplift] is more mixed. The researchers found little conclusive improvement in either speed or full attack-chain completion. There were some indications of benefits for novices undertaking simpler tasks, though those findings did not reach statistical significance.
 
-The ASD observations are particularly valuable because they describe both an acceleration in the progression of actual intrusions and the continued involvement of human operators. This is consistent with an improvement skilled labour productivity rather than wholesale automation.
+The ASD observations are particularly valuable because they describe both an acceleration in the progression of actual intrusions and the continued involvement of human operators. This is consistent with an improvement in skilled labour productivity rather than the wholesale replacement of human operators.
 
-Whilst there is such varying evidence  available supporting and discounting all three mechanisms, their relative contributions remain unclear.
+The available evidence is consistent with all three mechanisms to varying degrees, but their relative contributions remain unclear.
 
 ### What is becoming cheaper?
 
@@ -220,34 +222,34 @@ LLMs make portions of this adaptive work amenable to automation, both before and
 
 ### Access at wholesale prices
 
-The market for initial access provides some insight into changes in the economics of compromise. Chainalysis[^chainalysis-payments] reports a 69% decline in the average price of access between Q1 2023 and Q1 2026, accompanied by substantial growth in the volume offered during much of 2025. Both are consistent with declining production costs.
+The market for initial access, in which criminals sell access to compromised organisations, provides some insight into changes in the economics of compromise. Chainalysis, citing Darkweb IQ, reports a 69% decline in the average price of access between the first quarter of 2023 and the first quarter of 2026, accompanied by substantial growth in the volume offered during much of 2025.[^chainalysis-payments] Both are consistent with declining production costs.
 
-Monetisation of access has historically presented its own economic challenges. Herley and Florêncio[^ms-crime-market] observed that underground markets were often dominated by goods that were difficult to monetise, whilst Van Wegberg et al.[^commodity-cybercrime] found that cash-out services generated the greatest revenues amongst the business-to-business categories in digital crime markets examined.
+Monetising access has historically presented its own economic challenges. Herley and Florêncio[^ms-crime-market] observed that underground markets were often dominated by goods that were difficult to monetise, whilst van Wegberg et al.[^commodity-cybercrime] found that cash-out services generated the greatest revenues amongst the business-to-business categories in digital crime markets examined.
 
 Given the relative economic and technical complexities of the work undertaken by initial access brokers and their customers, it seems plausible that the productivity gains afforded by LLMs were realised at different rates across the two industries. An oversupply of access may have been a temporary consequence of such a disparity.
 
-Interestingly, the volume of privately offered access grew considerably during the first half of 2025 before declining towards the end of the year.[^chainalysis-payments] ZeroFox similarly observed declines in advertised access into 2026, cautioning that these were unlikely to reflect reduced criminal activity.[^zerofox-iab-market] Whilst changes in selling practices and law enforcement disruptions complicate interpretation of these figures, they raise the possibility, amongst other explanations, that we are seeing a market adjustment as the capacity to make use of access catches up with the capacity to obtain it.
+Interestingly, the volume of privately offered access grew considerably during the first half of 2025 before declining towards the end of the year.[^chainalysis-payments] ZeroFox similarly observed declines in advertised access into 2026, cautioning that these were unlikely to reflect reduced ransomware activity.[^zerofox-iab-market] Whilst changes in selling practices and law enforcement disruptions complicate interpretation of these figures, they raise the possibility, amongst other explanations, that we are seeing a market adjustment as the capacity to make use of access catches up with the capacity to obtain it.
 
 ## Newly viable targets
 
-A nationally significant Australian company, the resources sector notwithstanding, is often fairly small in global terms. More importantly, a great many Australian businesses have historically offered fairly unremarkable returns for the time required to target them individually. In an analysis of cyberattacks against US organisations, Chang et al.[^anatomy-cyberattacks] found that larger establishments were more likely to experience cyberattacks, consistent with the allocation of attacker resources according to prospective returns favouring organisations of sizes and revenues difficult to achieve in our domestic market.
+A nationally significant Australian company, the resources sector notwithstanding, is often fairly small in global terms. More importantly, a great many Australian businesses have historically offered fairly unremarkable returns for the time required to target them individually. In an analysis of cyberattacks against organisations in the United States, Chang et al.[^anatomy-cyberattacks] found that larger establishments were more likely to experience cyberattacks. This is consistent with attackers allocating resources according to prospective returns, favouring organisations whose size and revenues are difficult to match in our domestic market.
 
-Smaller businesses have, of course, never been immune. Research from the Australian Institute of Criminology[^aic-ransomware-victimisation] and Coveware[^coveware-q4-2021] documents considerable ransomware victimisation amongst smaller businesses and their owners. The proliferation of ransomware-as-a-service (RaaS) offers a useful historical example of how reductions in the resources required to conduct attacks can affect the distribution of their victims. Between Sophos's 2021 and 2023 surveys, ransomware prevalence amongst organisations with 100–250 employees increased from 23% to 62%, compared with an increase from 37% to 66% across the surveyed population.[^sophos-smb][^sophos-2023]
+Smaller businesses have, of course, never been immune. Research from the Australian Institute of Criminology[^aic-ransomware-victimisation] and Coveware[^coveware-q4-2021] documents considerable ransomware victimisation amongst smaller businesses and their owners. The proliferation of ransomware-as-a-service (RaaS) offers a useful historical example of how reductions in the resources required to conduct attacks can affect the distribution of their victims. Between Sophos's 2021 and 2023 surveys, ransomware prevalence amongst organisations with 100-250 employees increased from 23% to 62%, compared with an increase from 37% to 66% across the surveyed population.[^sophos-smb][^sophos-2023]
 
 ```vega-lite
 {
-  "description": "Ransomware prevalence in Sophos surveys, comparing organisations with 100–250 employees and the entire surveyed population.",
+  "description": "Ransomware prevalence in Sophos surveys, comparing organisations with 100-250 employees and the entire surveyed population.",
   "width": "container",
   "height": 165,
   "data": {
     "values": [
       {
-        "Group": "100–250 employees",
+        "Group": "100-250 employees",
         "Year": "2021",
         "Prevalence": 0.23
       },
       {
-        "Group": "100–250 employees",
+        "Group": "100-250 employees",
         "Year": "2023",
         "Prevalence": 0.62
       },
@@ -268,7 +270,7 @@ Smaller businesses have, of course, never been immune. Research from the Austral
       "field": "Group",
       "type": "nominal",
       "sort": [
-        "100–250 employees",
+        "100-250 employees",
         "All respondents"
       ],
       "title": null
@@ -354,13 +356,13 @@ Smaller businesses have, of course, never been immune. Research from the Austral
 
 *Figure 2. Reported ransomware prevalence in Sophos's 2021 and 2023 surveys. These are survey respondents, not estimates for all organisations.*
 
-Whilst these surveys do not establish causation, the narrowing gap in reported victimisation is what we would expect with a reduction in the resources required to conduct these attacks.
+Whilst these surveys do not establish causation, the narrowing gap in reported victimisation is consistent with a reduction in the resources required to conduct these attacks.
 
 Even with the proliferation of RaaS, some work remained comparatively labour-intensive: adapting an attack to a particular organisation, navigating its environment and realising a return from the compromise. Reducing the labour involved in these tasks may make a broader range of targeted intrusions economically viable against organisations that were previously only attractive to specific criminal business models.
 
 Roughly a third of Australian small businesses surveyed by auDA[^auda-small-business-cyber-risk] considered themselves too small to be a target. Size is a reasonable consideration in a threat model, but what constitutes a sufficiently lucrative target depends on the attacker's costs.
 
-ASD has indicated that most of the recent publicly reported incidents appear to be financially motivated and it did not assess the increase in attacks to be part of a deliberate strategy targeting Australia.[^pm-press-conf] This is consistent with a change in the economics of cybercrime broadening the range of Australian businesses worth targeting.
+The ASD has indicated that most of the recent publicly reported incidents appear to be financially motivated, and that it did not assess the increase in attacks to be part of a deliberate strategy targeting Australia.[^pm-press-conf] This is consistent with a change in the economics of cybercrime broadening the range of Australian businesses worth targeting.
 
 ## A buyer's market for data
 
@@ -368,11 +370,15 @@ At some point, the novelty of stealing my email address each week will likely we
 
 The expected return from a compromise is not independent of the activities of other cybercriminals, and an increasing supply of stolen information may diminish the value of acquiring more of it.
 
-The purported recently stolen Australia Post dataset[^abc-australia-post-data-sale] was offered for only US\$15,000 for over five million records. likewise, Chainalysis' figures for 2025[^chainalysis-payments] recorded a year-on-year change of roughly 50% increase in claimed ransomware victims despite an 8% decrease in tracked payments. Greater capacity to compromise organisations does not necessarily translate into greater returns.
+A purportedly stolen Australia Post dataset[^abc-australia-post-data-sale] containing over five million records was offered for only US\$15,000. Likewise, Chainalysis' figures for 2025[^chainalysis-payments] recorded a year-on-year increase of roughly 50% in claimed ransomware victims despite an 8% decrease in tracked payments. Greater capacity to compromise organisations does not necessarily translate into greater returns.
 
 Should supply outpace demand, some organisations may regain a degree of protection, whilst those holding particularly valuable information or directly monetisable assets become comparatively more attractive.
 
 My suspicion, however, is that any decline in expected returns will be insufficient to offset the decline in attack costs. Demand may change too, particularly if LLMs lower the cost of analysing and correlating stolen information.
+
+Not all means of monetisation are subject to these same pressures. Whilst an increasing supply of stolen customer information may diminish its resale value, the value to an organisation of its own continued operation is largely independent of the supply of stolen information. A supermarket's ability to distribute and sell groceries in the week before Christmas is not worth any less because several million more email addresses have become available on the dark web.
+
+On 31 December, Woolworths estimated that its December incidents had adversely affected group sales by approximately A\$1 billion between 8 and 30 December.[^woolworths-sales-impact] Whilst lost sales are not the same as lost profit or returns to an attacker, the scale of the disruption illustrates why declining returns from the resale of information need not imply comparable declines across other means of monetisation.
 
 ## Repricing risk
 
@@ -380,7 +386,7 @@ The question for defenders is how changes in attackers' economics translate into
 
 The Gordon-Loeb model,[^gordon-loeb-model] published in 2002, describes the economics of investing in the security of a given information set. The idea is fairly straightforward: security expenditure has a cost, but it also reduces the expected losses from a breach. At some point, additional expenditure ceases to justify the reduction in risk it affords.
 
-Gordon and Loeb treat the threat probability, $t$, as given, whilst explicitly acknowledging that changes in its value would affect the optimal investment decision (see footnote 11). Attacker profit provides a way of understanding how that probability changes.
+Gordon and Loeb treat the threat probability, $t$, as given, whilst explicitly acknowledging that changes in its value would affect the optimal investment decision (see footnote 11 of their paper). Attacker profit provides a way of understanding how that probability changes.
 
 {{< details summary="The economics of security investment: the Gordon-Loeb model" >}}
 
@@ -392,7 +398,7 @@ Let:
 - $z$ be the additional security expenditure.
 - $S(z,v)$ be the probability of a breach given the threat, following that expenditure.
 
-Without additional investment the expected loss is $tv\delta$. A risk-neutral organisation seeks to minimise the combined cost of additional security expenditure and its remaining expected loss:
+Without additional investment, the expected loss is $tv\delta$. A risk-neutral organisation seeks to minimise the combined cost of additional security expenditure and its remaining expected loss:
 
 $$
 L(z) = z + t\delta S(z,v)
@@ -414,7 +420,7 @@ Gordon and Loeb treat $t$ as given for a particular investment decision. The pro
 
 For an organisation with internet-facing infrastructure, the probability of experiencing some form of attempted compromise in a given year was likely already close to one. That does not mean the nature or extent of the threat it faces has remained constant.
 
-An improvement in attacker productivity can increase both the number of opportunities attackers can consider and the proportion of those opportunities which are economically viable to pursue. All else being equal, both effects increase the probability of an organisation experiencing a targeted attempt.
+An improvement in attacker productivity can increase both the number of opportunities attackers can consider and the proportion of those opportunities that are economically viable to pursue. All else being equal, both effects increase the probability of an organisation experiencing a targeted attempt.
 
 Consider the annual probability of experiencing an attack of a particular kind. Under a simple model in which such attempts occur independently at a given rate, doubling that rate would increase a previously 10% chance of at least one attempt to 19%, whilst a previously 50% chance would increase to 75%. The chance of experiencing the commodity exploitation that was already nearly certain would barely change.
 
@@ -598,7 +604,7 @@ Consider the annual probability of experiencing an attack of a particular kind. 
 }
 ```
 
-*Figure 3. illustrative model of change in the annual probability of at least one attack of a given class, as the expected number of attempts of that class increases. The diagonal represents no change in frequency*
+*Figure 3. Illustrative change in the annual probability of at least one attack of a given class as the expected number of attempts of that class increases. The diagonal represents no change in frequency.*
 
 The probability of experiencing particular kinds of adaptive, targeted intrusion can consequently increase even where the capabilities of individual attackers have not improved.
 
@@ -668,11 +674,13 @@ In practice, these events may be dependent, particularly where commodity exploit
 
 ### Revising the budget
 
-Returning to Gordon-Loeb, an increase in the probability of a threat makes a given reduction in vulnerability more valuable to the organisation. Holding everything else constant, this justifies greater expenditure on security.
+Returning to Gordon-Loeb, an increase in the probability of a threat makes a given reduction in vulnerability more valuable to the organisation. Holding everything else constant, this can justify greater expenditure on security.
 
 Consider an information set with a potential loss of \$1 million and a 20% probability of compromise given at least one targeted attempt. Increasing the annual probability of such an attempt from 20% to 50% increases the expected loss before additional security expenditure from \$40,000 to \$100,000.
 
-The graph below shows the combined cost of security expenditure and the remaining expected losses. Under the example conditions, minimising that cost now requires spending approximately \$32,200 rather than \$13,900.
+The graph below shows the combined cost of security expenditure and the remaining expected losses. Under these illustrative conditions, minimising that cost now requires spending approximately \$32,200 rather than \$13,900.
+
+**Nothing about the organisation's vulnerability, the potential consequences of a breach or the effectiveness of its existing controls needs to change to warrant an increase in security spending.**
 
 ```vega-lite
 {
@@ -915,8 +923,6 @@ The graph below shows the combined cost of security expenditure and the remainin
 
 *Figure 4. Illustrative total expected cost curves under the original and increased annual threat probability. Markers indicate the respective cost-minimising levels of additional security expenditure.*
 
-Nothing about the organisation's vulnerability, the potential consequences of a breach or the effectiveness of its existing controls needs to change to warrant an increase in security spending.
-
 {{< details summary="Deriving the optimal level of security expenditure" >}}
 
 Returning to the targeted threat in isolation, the Gordon-Loeb condition for an interior optimum ($z^* > 0$) becomes:
@@ -957,19 +963,19 @@ The increase in optimal security expenditure is entirely attributable to the cha
 
 ### As per my last assessment
 
-Finding that weaknesses implicated in a breach were already on an organisation's risk register is, unfortunately, not an unfamiliar experience in incident response. Risk acceptances are decisions made under prevailing conditions, and even if every such decision an organisation has made was economically optimal at the time, there is little reason to expect they remain so.
+Finding that weaknesses implicated in a breach were already on an organisation's risk register is, unfortunately, not an unfamiliar experience in incident response. Risk acceptances are decisions made under prevailing conditions, and even if every such decision an organisation has made was economically optimal at the time, there is little reason to expect them to remain so.
 
 For example, in its case against Medibank,[^oaic-medibank-concise-statement] the Information Commissioner alleges that deficiencies in multi-factor authentication (MFA) and privileged access had been identified in earlier assessments, both of which feature in its account of the subsequent breach.
 
 Whilst changes in attacker economics may increase $t_a$, changes to the regulatory environment have increased potential losses, $\delta$. The maximum applicable corporate civil penalty for a serious privacy interference is now at least \$50 million per contravention, compared with \$2.22 million prior to December 2022.[^privacy-amendment-act-2022][^oaic-medlab-penalties][^privacy-act-1988] Historical estimates of the costs of a breach may consequently be as outdated as estimates of its likelihood.
 
-Organisations ought to be revisiting both the risks they have accepted and the assumptions underpinning that acceptance. Every accepted risk needs an expiry date, a named owner and conditions for reassessment. When that owner leaves, their successor should have to explicitly review the acceptance.
+Organisations ought to be revisiting both the risks they have accepted and the assumptions underpinning that acceptance. **Every accepted risk needs an expiry date, a named owner and conditions for reassessment. When that owner leaves, their successor should have to explicitly review the acceptance.**
 
 ## A deliberate reduction in asset value
 
 There is also the question of whether organisations should hold some of the information they are paying to protect.
 
-Publicly reducing the potential reward from a compromise may afford some economic protection against targeted intrusions. Independently of its effect on attacker behaviour, data minimisation can also reduce the consequences of a breach. Both effects may reduce the economically optimal security expenditure.
+Making it known that a compromise would yield less of value may afford some economic protection against targeted intrusions. Independently of its effect on attacker behaviour, data minimisation can also reduce the consequences of a breach. Both effects may reduce the economically optimal security expenditure.
 
 Latitude Financial's 2023 breach involved some 6.1 million additional records, approximately 94% of which had been provided before 2013.[^latitude-cybercrime-update] The cost of retaining information must include the cost of securing it and the residual risk assumed throughout its retention.
 
@@ -995,68 +1001,73 @@ Subject to applicable constraints and accounting for transition costs, the value
 
 ### Selling hammers doesn't need your face
 
-If you want to collect biometric information from everyone entering your stores, you should be prepared to pay for the privilege.
+On 1 December 2026, Australian hardware retailer Bunnings announced its intention to roll out facial recognition technology across most of its Australian stores, citing the need to protect staff and customers from serious harm and combat organised retail crime and high-value theft by repeat offenders.[^bunnings-frt-rollout] These are legitimate business concerns. However, the approach Bunnings has chosen requires the collection and processing of biometric information from everyone entering the participating stores.
 
-Collecting new categories of sensitive information, such as biometrics, changes an organisation's threat model. Minimising retention does not absolve an organisation of its security and privacy obligations, as the Bunnings tribunal decision makes clear.[^oaic-bunnings-art-decision] The costs of fulfilling those obligations should form part of the business case, not be left for the security team to justify after deployment.
+It just so happens that this is not Bunnings' first deployment of facial recognition technology. Between 2018 and 2021, Bunnings operated facial recognition systems across more than sixty stores in Victoria and New South Wales. In a 2024 determination, the Privacy Commissioner found that Bunnings had contravened several Australian Privacy Principles.[^pc-bunnings-determination] Whilst the Administrative Review Tribunal subsequently found that Bunnings could rely on an exemption to the requirement to obtain consent in the circumstances of its trial, it upheld findings concerning deficiencies in its privacy governance and notification practices.[^oaic-bunnings-art-decision]
 
-If the business problem does not justify that expenditure, it probably doesn't justify collecting the information in the first place.
+Collecting new categories of sensitive information changes an organisation's threat model, and minimising retention of that data does not absolve it of its security and privacy obligations. The ongoing costs of securing that information, together with the residual risks associated with its collection, should form part of the business case for the technology, not be left for the security team to justify after deployment.
 
-In collecting unnecessary personal information, businesses are not merely accepting risks on their own behalf. They are accepting risks on behalf of their customers, for their own commercial benefit, whilst externalising much of the cost should those risks be realised.[^imf-economics-of-data]
+Most business problems aren't new, and neither are many of their solutions. Staff training, physical security, insurance and the acceptance of some losses are all fairly unremarkable measures retailers have used for decades to manage these risks. Once all associated costs have been properly accounted for, it may be more economical to continue relying on such measures than to incur the additional costs and risks associated with collecting biometric information.
+
+Even where there is a sound commercial case for collecting information, doing so may be suboptimal for wider society. Businesses not only accept risks themselves but impose them upon others, deriving the commercial benefit from the data whilst externalising much of the cost should those risks be realised.[^imf-economics-of-data] It is then the role of government, through regulation and penalties, to better align commercial and societal incentives. If breaches become more frequent and severe, businesses should expect growing pressure for stricter regulation and greater penalties.
 
 ## Adjusting to market conditions
 
 Much of the economic protection historically afforded to Australian businesses may have been a consequence of the scarcity of skilled labour amongst their attackers. There is little reason to expect security decisions made under those conditions to remain appropriate as that scarcity diminishes.
 
-There are two ways of making an organisation a less attractive target: increasing the cost of compromising it and reducing the value of doing so. The latter is no substitute for the former, but it is not a problem the security team can solve on its own. Much of the cost of securing an organisation's systems and data is a consequence of decisions made elsewhere in the business.
+There are two broad ways of making an organisation a less attractive target: increasing the cost of compromising it and reducing the value of doing so. The latter is no substitute for the former, but it is not a problem the security team can solve on its own. Much of the cost of securing an organisation's systems and data is a consequence of decisions made elsewhere in the business.
 
 The price of attacking an organisation is falling. The price of adequately defending one may not be.
 
-In my next post, I'll stop LARPing as an economist and return to my area of expertise, to explore how much of our security architecture and operations depended on our attackers having better things to do, and the hardening I've seen work now that they don't.
+In my next post, I'll stop LARPing as an economist and return to my area of expertise to explore how much of our security architecture and operations depended on our attackers having better things to do, and which hardening measures I've seen work now that they don't.
 
-[^abc-december-cyberattacks]: B. Morris-Grant and wires, “Bunnings cyber attack scale will take ‘long time’ to figure out, expert warns,” ABC News, Dec. 28, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [abc.net.au](https://www.abc.net.au/news/2026-12-28/experts-left-unsurprised-by-bunnings-cyber-attack-update/107540342).
-[^pm-press-conf]: A. Albanese, A. Bradshaw, and M. McGuinness, “Press conference - Sydney,” Prime Minister of Australia, transcript, Dec. 22, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [pm.gov.au](https://www.pm.gov.au/media/press-conference-sydney-42).
-[^jobs-skills-au-migrants]: Jobs and Skills Australia, “Australian Labour Market for Migrants - October 2025,” Canberra, ACT, Australia, Oct. 31, 2025. Accessed: Dec. 28, 2026. [Online]. Available: [jobsandskills.gov.au](https://www.jobsandskills.gov.au/download/19864/australian-labour-market-migrants-october-2025/3543/australian-labour-market-migrants-october-2025/pdf).
-[^artemis-study]: J. W. Lin et al., “Comparing AI agents to cybersecurity professionals in real-world penetration testing,” arXiv:2512.09882, Dec. 2025. Accessed: Dec. 28, 2026. [Online]. Available: [arxiv.org](https://arxiv.org/abs/2512.09882).
-[^asd-dec]: Australian Signals Directorate, “Recent experiences of AI-enabled offensive security tools,” Australian Cyber Security Centre, advisory, Dec. 3, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [cyber.gov.au](https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools).
-[^gtig-ai-attacks]: A. Blum, K. Vanderlee, J. Xia, and D. Mainor, “GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold,” Google Cloud Blog, Nov. 16, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [cloud.google.com](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold).
-[^stanford-ai-index]: AI Index Steering Committee, “Research and development,” in *The AI Index 2025 Annual Report*, Institute for Human-Centered AI, Stanford University, Stanford, CA, USA, Apr. 2025, ch. 1. Accessed: Dec. 28, 2026. [Online]. Available: [hai.stanford.edu](https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development).
-[^htb-neurogrid-ctf]: Hack The Box, “Stop Hiring Like It’s 2025: AI-Augmented Cybersecurity Performance Data Every CISO Needs,” CISO Briefing, Mar. 2026. Accessed: Dec. 28, 2026. [Online]. Available: [hackthebox.com](https://www.hackthebox.com/hubfs/HTB_NeuroGridCTF_AI-Report_CISO%20Briefing_A4-digital_FINAL.pdf).
-[^rand-human-uplift]: J. Aguirre et al., “Investigating the potential use of frontier AI models for offensive cyberattacks: A human uplift study,” RAND Europe, Rep. RR-A3892-1, May 2026. Accessed: Dec. 28, 2026. [Online]. Available: [rand.org](https://www.rand.org/content/dam/rand/pubs/research_reports/RRA3800/RRA3892-1/RAND_RRA3892-1.pdf).
-[^chainalysis-payments]: Chainalysis Team, “Total Ransomware Payments Stagnate for Second Consecutive Year, While Attacks Escalate,” Chainalysis, Feb. 26, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [chainalysis.com](https://www.chainalysis.com/blog/crypto-ransomware-2026/).
-[^ms-crime-market]: C. Herley and D. Florêncio, “Nobody sells gold for the price of silver: Dishonesty, uncertainty and the underground economy,” Microsoft Research, Redmond, WA, USA, Tech. Rep. MSR-TR-2009-34, Jun. 2009. Accessed: Dec. 28, 2026. [Online]. Available: [microsoft.com](https://www.microsoft.com/en-us/research/publication/nobody-sells-gold-for-the-price-of-silver-dishonesty-uncertainty-and-the-underground-economy/).
-[^commodity-cybercrime]: R. van Wegberg et al., “Plug and prey? Measuring the commoditization of cybercrime via online anonymous markets,” in *Proc. 27th USENIX Security Symp. (USENIX Security 18)*, Baltimore, MD, USA, Aug. 2018, pp. 1009–1026. Accessed: Dec. 28, 2026. [Online]. Available: [usenix.org](https://www.usenix.org/conference/usenixsecurity18/presentation/van-wegberg).
-[^zerofox-iab-market]: ZeroFox Intelligence, “The Role of Initial Access Brokers in Ransomware Operations,” ZeroFox, May 26, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [zerofox.com](https://www.zerofox.com/intelligence/the-role-of-initial-access-brokers-in-ransomware-operations/).
-[^anatomy-cyberattacks]: J.-W. Chang, K. Jayachandran, C. A. Ramírez, and A. Tintera, “On the anatomy of cyberattacks,” *Economics Letters*, vol. 238, Art. no. 111676, May 2024, doi: [10.1016/j.econlet.2024.111676](https://doi.org/10.1016/j.econlet.2024.111676).
-[^aic-ransomware-victimisation]: I. Voce and A. Morgan, “Ransomware victimisation among Australian computer users,” Australian Institute of Criminology, Canberra, ACT, Australia, Stat. Bull. 35, Oct. 12, 2021. Accessed: Dec. 28, 2026. [Online]. Available: [aic.gov.au](https://www.aic.gov.au/publications/sb/sb35).
-[^coveware-q4-2021]: Coveware, “Law enforcement pressure forces ransomware groups to refine tactics in Q4 2021,” Coveware, Feb. 3, 2022. Accessed: Dec. 28, 2026. [Online]. Available: [coveware.com](https://coveware.com/2022/02/law-enforcement-pressure-forces-ransomware-groups-to-refine-tactics-in-q4-2021/).
-[^sophos-smb]: Sophos Ltd., “Securing Small Businesses Against Advanced Cyberthreats,” Sophos Ltd., Abingdon, U.K., white paper WP-NP, Feb. 2023. Accessed: Dec. 28, 2026. [Online]. Available: [enterpriseav.com](https://www.enterpriseav.com/datasheets/sophos-mdr/sophos-mdr-for-small-businesses-wp.pdf).
-[^sophos-2023]: Sophos Ltd., “The State of Ransomware 2023,” Sophos Ltd., Abingdon, U.K., white paper, May 2023. Accessed: Dec. 28, 2026. [Online]. Available: [academia.co.uk](https://academia.co.uk/wp-content/uploads/2024/05/sophos-state-of-ransomware-2023-wp.pdf).
-[^auda-small-business-cyber-risk]: auDA, “‘Too small to be a target’: New report finds cyber security mindset puts small businesses at risk,” auDA, Jul. 13, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [auda.org.au](https://www.auda.org.au/news-insights/statements/too-small-to-be-a-target-new-report-finds-cyber-security-mindset-puts-small-businesses-at-risk/).
-[^abc-australia-post-data-sale]: A. Lavoipierre, “Australia Post data advertised for sale on dark web for $US15,000,” ABC News, Dec. 14, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [abc.net.au](https://www.abc.net.au/news/2026-12-14/australia-post-data-for-sale-on-dark-web/107490980).
-[^gordon-loeb-model]: L. A. Gordon and M. P. Loeb, “The economics of information security investment,” *ACM Trans. Inf. Syst. Secur.*, vol. 5, no. 4, pp. 438–457, Nov. 2002, doi: [10.1145/581271.581274](https://doi.org/10.1145/581271.581274).
+[^abc-december-cyberattacks]: B. Morris-Grant and wires, "Bunnings cyber attack scale will take 'long time' to figure out, expert warns," ABC News, Dec. 28, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [abc.net.au](https://www.abc.net.au/news/2026-12-28/experts-left-unsurprised-by-bunnings-cyber-attack-update/107540342).
+[^pm-press-conf]: A. Albanese, A. Bradshaw, and M. McGuinness, "Press conference - Sydney," Prime Minister of Australia, transcript, Dec. 22, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [pm.gov.au](https://www.pm.gov.au/media/press-conference-sydney-42).
+[^jobs-skills-au-migrants]: Jobs and Skills Australia, "Australian Labour Market for Migrants - October 2025," Canberra, ACT, Australia, Oct. 31, 2025. Accessed: Dec. 28, 2026. [Online]. Available: [jobsandskills.gov.au](https://www.jobsandskills.gov.au/download/19864/australian-labour-market-migrants-october-2025/3543/australian-labour-market-migrants-october-2025/pdf).
+[^artemis-study]: J. W. Lin et al., "Comparing AI agents to cybersecurity professionals in real-world penetration testing," arXiv:2512.09882, Dec. 2025. Accessed: Dec. 28, 2026. [Online]. Available: [arxiv.org](https://arxiv.org/abs/2512.09882).
+[^asd-dec]: Australian Signals Directorate, "Recent experiences of AI-enabled offensive security tools," Australian Cyber Security Centre, advisory, Dec. 3, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [cyber.gov.au](https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools).
+[^gtig-ai-attacks]: A. Blum, K. Vanderlee, J. Xia, and D. Mainor, "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold," Google Cloud Blog, Nov. 16, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [cloud.google.com](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold).
+[^stanford-ai-index]: AI Index Steering Committee, "Research and development," in *The AI Index 2025 Annual Report*, Institute for Human-Centered AI, Stanford University, Stanford, CA, USA, Apr. 2025, ch. 1. Accessed: Dec. 28, 2026. [Online]. Available: [hai.stanford.edu](https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development).
+[^htb-neurogrid-ctf]: Hack The Box, "Stop Hiring Like It's 2025: AI-Augmented Cybersecurity Performance Data Every CISO Needs," CISO Briefing, Mar. 2026. Accessed: Dec. 28, 2026. [Online]. Available: [hackthebox.com](https://www.hackthebox.com/hubfs/HTB_NeuroGridCTF_AI-Report_CISO%20Briefing_A4-digital_FINAL.pdf).
+[^rand-human-uplift]: J. Aguirre et al., "Investigating the potential use of frontier AI models for offensive cyberattacks: A human uplift study," RAND Europe, Rep. RR-A3892-1, May 2026. Accessed: Dec. 28, 2026. [Online]. Available: [rand.org](https://www.rand.org/content/dam/rand/pubs/research_reports/RRA3800/RRA3892-1/RAND_RRA3892-1.pdf).
+[^chainalysis-payments]: Chainalysis Team, "Total Ransomware Payments Stagnate for Second Consecutive Year, While Attacks Escalate," Chainalysis, Feb. 26, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [chainalysis.com](https://www.chainalysis.com/blog/crypto-ransomware-2026/).
+[^ms-crime-market]: C. Herley and D. Florêncio, "Nobody sells gold for the price of silver: Dishonesty, uncertainty and the underground economy," Microsoft Research, Redmond, WA, USA, Tech. Rep. MSR-TR-2009-34, Jun. 2009. Accessed: Dec. 28, 2026. [Online]. Available: [microsoft.com](https://www.microsoft.com/en-us/research/publication/nobody-sells-gold-for-the-price-of-silver-dishonesty-uncertainty-and-the-underground-economy/).
+[^commodity-cybercrime]: R. van Wegberg et al., "Plug and prey? Measuring the commoditization of cybercrime via online anonymous markets," in *Proc. 27th USENIX Security Symp. (USENIX Security 18)*, Baltimore, MD, USA, Aug. 2018, pp. 1009-1026. Accessed: Dec. 28, 2026. [Online]. Available: [usenix.org](https://www.usenix.org/conference/usenixsecurity18/presentation/van-wegberg).
+[^zerofox-iab-market]: ZeroFox Intelligence, "The Role of Initial Access Brokers in Ransomware Operations," ZeroFox, May 26, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [zerofox.com](https://www.zerofox.com/intelligence/the-role-of-initial-access-brokers-in-ransomware-operations/).
+[^anatomy-cyberattacks]: J.-W. Chang, K. Jayachandran, C. A. Ramírez, and A. Tintera, "On the anatomy of cyberattacks," *Economics Letters*, vol. 238, Art. no. 111676, May 2024, doi: [10.1016/j.econlet.2024.111676](https://doi.org/10.1016/j.econlet.2024.111676).
+[^aic-ransomware-victimisation]: I. Voce and A. Morgan, "Ransomware victimisation among Australian computer users," Australian Institute of Criminology, Canberra, ACT, Australia, Stat. Bull. 35, Oct. 12, 2021. Accessed: Dec. 28, 2026. [Online]. Available: [aic.gov.au](https://www.aic.gov.au/publications/sb/sb35).
+[^coveware-q4-2021]: Coveware, "Law enforcement pressure forces ransomware groups to refine tactics in Q4 2021," Coveware, Feb. 3, 2022. Accessed: Dec. 28, 2026. [Online]. Available: [coveware.com](https://coveware.com/2022/02/law-enforcement-pressure-forces-ransomware-groups-to-refine-tactics-in-q4-2021/).
+[^sophos-smb]: Sophos Ltd., "Securing Small Businesses Against Advanced Cyberthreats," Sophos Ltd., Abingdon, U.K., white paper WP-NP, Feb. 2023. Accessed: Dec. 28, 2026. [Online]. Available: [enterpriseav.com](https://www.enterpriseav.com/datasheets/sophos-mdr/sophos-mdr-for-small-businesses-wp.pdf).
+[^sophos-2023]: Sophos Ltd., "The State of Ransomware 2023," Sophos Ltd., Abingdon, U.K., white paper, May 2023. Accessed: Dec. 28, 2026. [Online]. Available: [academia.co.uk](https://academia.co.uk/wp-content/uploads/2024/05/sophos-state-of-ransomware-2023-wp.pdf).
+[^auda-small-business-cyber-risk]: auDA, "'Too small to be a target': New report finds cyber security mindset puts small businesses at risk," auDA, Jul. 13, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [auda.org.au](https://www.auda.org.au/news-insights/statements/too-small-to-be-a-target-new-report-finds-cyber-security-mindset-puts-small-businesses-at-risk/).
+[^abc-australia-post-data-sale]: A. Lavoipierre, "Australia Post data advertised for sale on dark web for $US15,000," ABC News, Dec. 14, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [abc.net.au](https://www.abc.net.au/news/2026-12-14/australia-post-data-for-sale-on-dark-web/107490980).
+[^woolworths-sales-impact]: Woolworths Group Ltd., "Update on Woolworths Group cyber incidents," ASX announcement, Dec. 31, 2026. Accessed: Jan. 2, 2027. [Online]. Available: [woolworthsgroup.com.au](https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/ASX-annoucement-31-dec-update-on-Woolworths-Group-cyber-incidents.html).
+[^gordon-loeb-model]: L. A. Gordon and M. P. Loeb, "The economics of information security investment," *ACM Trans. Inf. Syst. Secur.*, vol. 5, no. 4, pp. 438-457, Nov. 2002, doi: [10.1145/581271.581274](https://doi.org/10.1145/581271.581274).
 [^oaic-medibank-concise-statement]: Australian Information Commissioner, *Australian Information Commissioner v Medibank Private Limited*, concise statement, Federal Court of Australia, Victoria Registry, file no. VID497/2024, Jun. 19, 2024. Accessed: Dec. 28, 2026. [Online]. Available: [oaic.gov.au](https://www.oaic.gov.au/__data/assets/pdf_file/0025/221974/Australian-Information-Commissioner-v-Medibank-Private-Limited-concise-statement.pdf).
 [^privacy-amendment-act-2022]: Commonwealth of Australia, *Privacy Legislation Amendment (Enforcement and Other Measures) Act 2022* (Cth), No. 83, 2022, Federal Register of Legislation. Accessed: Dec. 28, 2026. [Online]. Available: [legislation.gov.au](https://www.legislation.gov.au/C2022A00083/asmade/details).
-[^oaic-medlab-penalties]: Office of the Australian Information Commissioner, “Australian Clinical Labs ordered to pay penalties in relation to Medlab Pathology data breach in first for Privacy Act,” media release, Oct. 9, 2025. Accessed: Dec. 28, 2026. [Online]. Available: [oaic.gov.au](https://www.oaic.gov.au/news/media-centre/australian-clinical-labs-ordered-to-pay-penalties-in-relation-to-medlab-pathology-data-breach-in-first-for-privacy-act).
+[^oaic-medlab-penalties]: Office of the Australian Information Commissioner, "Australian Clinical Labs ordered to pay penalties in relation to Medlab Pathology data breach in first for Privacy Act," media release, Oct. 9, 2025. Accessed: Dec. 28, 2026. [Online]. Available: [oaic.gov.au](https://www.oaic.gov.au/news/media-centre/australian-clinical-labs-ordered-to-pay-penalties-in-relation-to-medlab-pathology-data-breach-in-first-for-privacy-act).
 [^privacy-act-1988]: Commonwealth of Australia, *Privacy Act 1988* (Cth), s. 13G, Federal Register of Legislation. Accessed: Dec. 28, 2026. [Online]. Available: [legislation.gov.au](https://www.legislation.gov.au/C2004A03712/latest).
-[^latitude-cybercrime-update]: Latitude Financial, “Cybercrime Update,” media release, Mar. 27, 2023. Accessed: Dec. 28, 2026. [Online]. Available: [latitudefinancial.com.au](https://www.latitudefinancial.com.au/about-us/media-releases/cybercrime-update-27-03-2023.html).
-[^oaic-bunnings-art-decision]: Office of the Australian Information Commissioner, “Privacy Commissioner statement on Administrative Review Tribunal’s Bunnings decision,” media release, Mar. 5, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [oaic.gov.au](https://www.oaic.gov.au/news/media-centre/privacy-commissioner-statement-on-administrative-review-tribunals-bunnings-decision).
-[^imf-economics-of-data]: Y. Carrière-Swallow and V. Haksar, “The economics and implications of data: An integrated perspective,” International Monetary Fund, Washington, DC, USA, Departmental Paper 2019/013, Sep. 23, 2019, doi: [10.5089/9781513511436.087.A001](https://doi.org/10.5089/9781513511436.087.A001). Accessed: Dec. 28, 2026. [Online]. Available: [imf.org](https://www.imf.org/en/publications/departmental-papers-policy-papers/issues/2019/09/20/the-economics-and-implications-of-data-an-integrated-perspective-48596).
+[^latitude-cybercrime-update]: Latitude Financial, "Cybercrime Update," media release, Mar. 27, 2023. Accessed: Dec. 28, 2026. [Online]. Available: [latitudefinancial.com.au](https://www.latitudefinancial.com.au/about-us/media-releases/cybercrime-update-27-03-2023.html).
+[^oaic-bunnings-art-decision]: Office of the Australian Information Commissioner, "Privacy Commissioner statement on Administrative Review Tribunal's Bunnings decision," media release, Mar. 5, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [oaic.gov.au](https://www.oaic.gov.au/news/media-centre/privacy-commissioner-statement-on-administrative-review-tribunals-bunnings-decision).
+[^imf-economics-of-data]: Y. Carrière-Swallow and V. Haksar, "The economics and implications of data: An integrated perspective," International Monetary Fund, Washington, DC, USA, Departmental Paper 2019/013, Sep. 23, 2019, doi: [10.5089/9781513511436.087.A001](https://doi.org/10.5089/9781513511436.087.A001). Accessed: Dec. 28, 2026. [Online]. Available: [imf.org](https://www.imf.org/en/publications/departmental-papers-policy-papers/issues/2019/09/20/the-economics-and-implications-of-data-an-integrated-perspective-48596).
+[^bunnings-frt-rollout]: Bunnings Group Ltd., "Bunnings to roll out facial recognition technology to keep team and customers safe," media release, Dec. 1, 2026. Accessed: Jan. 2, 2027. [Online]. Available: [bunnings.com.au](https://www.bunnings.com.au/media-centre/media-releases/2026/bunnings-to-roll-out-facial-recognition-technology-to-keep-team-and-customers-safe).
+[^pc-bunnings-determination]: Australian Privacy Commissioner, *Commissioner Initiated Investigation into Bunnings Group Ltd (Privacy)* [2024] AICmr 230, Oct. 29, 2024. Accessed: Jan. 2, 2027. [Online]. Available: [austlii.edu.au](https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/AICmr/2024/230.html).
 
 <!--
 UNUSED REFERENCES FROM EARLIER DRAFTS (not part of the published footnotes).
 To restore a citation, move its definition outside this comment and cite its label.
 
-[^asd-threat-report-2022-23]: Australian Signals Directorate, “ASD Cyber Threat Report 2022–2023,” Australian Cyber Security Centre, Canberra, ACT, Australia, Nov. 14, 2023. Accessed: Dec. 28, 2026. [Online]. Available: [cyber.gov.au](https://www.cyber.gov.au/sites/default/files/2023-11/asd-cyber-threat-report-2023.pdf).
-[^asd-threat-report-2023-24]: Australian Signals Directorate, “Annual Cyber Threat Report 2023–2024,” Australian Cyber Security Centre, Canberra, ACT, Australia, Nov. 20, 2024. Accessed: Dec. 28, 2026. [Online]. Available: [cyber.gov.au](https://www.cyber.gov.au/sites/default/files/2024-11/asd-cyber-threat-report-2024.pdf).
-[^hhs-cybersecurity-2022-review]: Health Sector Cybersecurity Coordination Center, “2022 Healthcare Cybersecurity Year in Review, and a 2023 Look-Ahead,” U.S. Department of Health and Human Services, briefing no. 202302091300, Feb. 9, 2023, slide 71. Accessed: Dec. 28, 2026. [Online]. Available: [hhs.gov](https://www.hhs.gov/sites/default/files/2022-retrospective-and-2023-look-ahead.pdf#page=71).
-[^coveware-q3-2026]: Coveware by Veeam, “Inside the Economics of Cyber Extortion: Q3 2026,” Veeam, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [veeam.com](https://www.veeam.com/analyst-reports/coveware-q3-2026-economics-cyber-extortion_wp.pdf).
-[^flare-dark-web-data-prices]: A. Bergeron and R. Bergeron, “What is the Cost of Your Data on the Dark Web?,” Flare, May 26, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [flare.io](https://flare.io/learn/resources/blog/cost-of-data-dark-web).
-[^apra-medibank-capital-requirement]: Australian Prudential Regulation Authority, “APRA takes action against Medibank Private in relation to cyber incident,” media release, Jun. 27, 2023. Accessed: Dec. 28, 2026. [Online]. Available: [apra.gov.au](https://www.apra.gov.au/news-and-publications/apra-takes-action-against-medibank-private-relation-cyber-incident).
-[^asd-threat-report-2025-26]: Australian Signals Directorate, “Year in review,” in *Annual Cyber Threat Report 2025–26*, Australian Cyber Security Centre, Oct. 26, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [cyber.gov.au](https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/year-in-review).
-[^abs-business-characteristics-2024-25]: Australian Bureau of Statistics, “Characteristics of Australian Business, 2024–25 financial year,” Canberra, ACT, Australia, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [abs.gov.au](https://www.abs.gov.au/statistics/industry/technology-and-innovation/characteristics-australian-business/latest-release).
-[^oaic-app-3-collection]: Office of the Australian Information Commissioner, “Chapter 3: APP 3 Collection of solicited personal information,” *Australian Privacy Principles Guidelines*, ver. 1.2, updated May 13, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [oaic.gov.au](https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-3-app-3-collection-of-solicited-personal-information).
-[^oaic-app-11-security-retention]: Office of the Australian Information Commissioner, “Chapter 11: APP 11 Security of personal information,” *Australian Privacy Principles Guidelines*, ver. 1.3, updated Oct. 3, 2025. Accessed: Dec. 28, 2026. [Online]. Available: [oaic.gov.au](https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-11-app-11-security-of-personal-information).
-[^oaic-facial-recognition-guidance]: Office of the Australian Information Commissioner, “Privacy Commissioner publishes updated guidance on facial recognition in retail spaces,” media release, Jul. 29, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [oaic.gov.au](https://www.oaic.gov.au/news/media-centre/privacy-commissioner-publishes-updated-guidance-on-facial-recognition-in-retail-spaces).
-[^uk-aisi-tests]: Cyber and Autonomous Systems Team, “Cyber Testing of GPT-6.2 Astra and GPT-6 Astra,” UK AI Security Institute, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [aisi.gov.uk](https://www.aisi.gov.uk/research/cyber-testing-of-gpt-6-2-astra-and-gpt-6-astra).
-[^sophos-2022]: Sophos Ltd., “The State of Ransomware 2022,” Sophos Ltd., Abingdon, U.K., white paper, Apr. 2022. Accessed: Dec. 28, 2026. [Online]. Available: [securenetworkinc.com](https://www.securenetworkinc.com/wp-content/uploads/2022/08/sophos-state-of-ransomware-2022.pdf).
+[^asd-threat-report-2022-23]: Australian Signals Directorate, "ASD Cyber Threat Report 2022-2023," Australian Cyber Security Centre, Canberra, ACT, Australia, Nov. 14, 2023. Accessed: Dec. 28, 2026. [Online]. Available: [cyber.gov.au](https://www.cyber.gov.au/sites/default/files/2023-11/asd-cyber-threat-report-2023.pdf).
+[^asd-threat-report-2023-24]: Australian Signals Directorate, "Annual Cyber Threat Report 2023-2024," Australian Cyber Security Centre, Canberra, ACT, Australia, Nov. 20, 2024. Accessed: Dec. 28, 2026. [Online]. Available: [cyber.gov.au](https://www.cyber.gov.au/sites/default/files/2024-11/asd-cyber-threat-report-2024.pdf).
+[^hhs-cybersecurity-2022-review]: Health Sector Cybersecurity Coordination Center, "2022 Healthcare Cybersecurity Year in Review, and a 2023 Look-Ahead," U.S. Department of Health and Human Services, briefing no. 202302091300, Feb. 9, 2023, slide 71. Accessed: Dec. 28, 2026. [Online]. Available: [hhs.gov](https://www.hhs.gov/sites/default/files/2022-retrospective-and-2023-look-ahead.pdf#page=71).
+[^coveware-q3-2026]: Coveware by Veeam, "Inside the Economics of Cyber Extortion: Q3 2026," Veeam, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [veeam.com](https://www.veeam.com/analyst-reports/coveware-q3-2026-economics-cyber-extortion_wp.pdf).
+[^flare-dark-web-data-prices]: A. Bergeron and R. Bergeron, "What is the Cost of Your Data on the Dark Web?," Flare, May 26, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [flare.io](https://flare.io/learn/resources/blog/cost-of-data-dark-web).
+[^apra-medibank-capital-requirement]: Australian Prudential Regulation Authority, "APRA takes action against Medibank Private in relation to cyber incident," media release, Jun. 27, 2023. Accessed: Dec. 28, 2026. [Online]. Available: [apra.gov.au](https://www.apra.gov.au/news-and-publications/apra-takes-action-against-medibank-private-relation-cyber-incident).
+[^asd-threat-report-2025-26]: Australian Signals Directorate, "Year in review," in *Annual Cyber Threat Report 2025-26*, Australian Cyber Security Centre, Oct. 26, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [cyber.gov.au](https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/year-in-review).
+[^abs-business-characteristics-2024-25]: Australian Bureau of Statistics, "Characteristics of Australian Business, 2024-25 financial year," Canberra, ACT, Australia, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [abs.gov.au](https://www.abs.gov.au/statistics/industry/technology-and-innovation/characteristics-australian-business/latest-release).
+[^oaic-app-3-collection]: Office of the Australian Information Commissioner, "Chapter 3: APP 3 Collection of solicited personal information," *Australian Privacy Principles Guidelines*, ver. 1.2, updated May 13, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [oaic.gov.au](https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-3-app-3-collection-of-solicited-personal-information).
+[^oaic-app-11-security-retention]: Office of the Australian Information Commissioner, "Chapter 11: APP 11 Security of personal information," *Australian Privacy Principles Guidelines*, ver. 1.3, updated Oct. 3, 2025. Accessed: Dec. 28, 2026. [Online]. Available: [oaic.gov.au](https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-11-app-11-security-of-personal-information).
+[^oaic-facial-recognition-guidance]: Office of the Australian Information Commissioner, "Privacy Commissioner publishes updated guidance on facial recognition in retail spaces," media release, Jul. 29, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [oaic.gov.au](https://www.oaic.gov.au/news/media-centre/privacy-commissioner-publishes-updated-guidance-on-facial-recognition-in-retail-spaces).
+[^uk-aisi-tests]: Cyber and Autonomous Systems Team, "Cyber Testing of GPT-6.2 Astra and GPT-6 Astra," UK AI Security Institute, 2026. Accessed: Dec. 28, 2026. [Online]. Available: [aisi.gov.uk](https://www.aisi.gov.uk/research/cyber-testing-of-gpt-6-2-astra-and-gpt-6-astra).
+[^sophos-2022]: Sophos Ltd., "The State of Ransomware 2022," Sophos Ltd., Abingdon, U.K., white paper, Apr. 2022. Accessed: Dec. 28, 2026. [Online]. Available: [securenetworkinc.com](https://www.securenetworkinc.com/wp-content/uploads/2022/08/sophos-state-of-ransomware-2022.pdf).
 -->
