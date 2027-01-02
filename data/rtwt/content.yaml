@@ -1,7 +1,7 @@
 home:
   image: 'images/profile-400x400.png'
   greetings: 'q3st1on'
-  text: 'Welcome to my blog! I post (occasionaly) about security and CTFS.'
+  text: 'Welcome to my blog! I post (occasionaly) about computers, security, and CTFs.'
 side:
   home:
 
