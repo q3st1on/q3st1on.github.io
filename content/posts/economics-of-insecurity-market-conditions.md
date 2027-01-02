@@ -2,7 +2,7 @@
 date = '2026-12-28T23:15:31+08:00'
 modified = '2027-01-02T17:47:25+08:00'
 draft = false
-tags = ['draft','ai','economics','australia']
+tags = ['ai','economics','australia']
 title = 'An unfortunate change in market conditions'
 description = "AI is collapsing the cost of compromise, and Australian businesses are suffering from it."
 series = ['economics-of-insecurity']
